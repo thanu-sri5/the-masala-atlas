@@ -187,7 +187,24 @@ the-masala-atlas/
 
 *Refer to the actual repository for the complete file structure.*
 
-## 8. Screenshots
+
+
+## 8. Website Screenshots
+
+Here are the screenshots of The Masala Atlas website.
+
+### Screenshot 1
+![Website Screenshot 1](./Screenshot%202026-12-07%20143658.png)
+
+### Screenshot 2
+![Website Screenshot 2](./Screenshot%202026-12-07%20143737.png)
+
+### Screenshot 3
+![Website Screenshot 3](./Screenshot%202026-12-07%20143826.png)
+
+### Screenshot 4
+![Website Screenshot 4](./Screenshot%202026-12-07%20143901.png)
+
 
 Add screenshots of the completed website to showcase its design and functionality.
 
