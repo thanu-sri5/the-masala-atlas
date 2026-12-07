@@ -230,9 +230,9 @@ Deployment configuration:
 
 After successful deployment, add your live website URL below.
 
-**Live Website:** Add your Vercel URL here.
+**Live Website:** https://the-masala-atlas.vercel.app/.
 
-**GitHub Repository:** Add your GitHub repository URL here.
+**GitHub Repository:** https://github.com/thanu-sri5/the-masala-atlas.git.
 
 ## 10. Demonstration Notice
 
