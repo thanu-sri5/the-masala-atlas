@@ -103,8 +103,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addToCart = (product: Product, packSize?: string, quantity = 1) => {
     const resolvedSize = packSize || product.defaultPackSize;
-    const packOption = product.packOptions.find((p) => p.size === resolvedSize);
-    const unitPrice = packOption ? packOption.price : product.price;
+  const packOption = product.packOptions.find((p) => p.size === resolvedSize);
+
+const originalPrice = packOption ? packOption.price : product.price;
+
+const discount = product.discountPercentage ?? 0;
+
+const safeDiscount =
+  Number.isFinite(discount) && discount > 0 && discount <= 100
+    ? discount
+    : 0;
+
+const unitPrice = Number(
+  (originalPrice * (1 - safeDiscount / 100)).toFixed(2)
+);
    const safeQty = Number.isFinite(quantity)
   ? Math.max(1, Math.floor(quantity))
   : 1;
@@ -114,7 +126,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existing = prev.find((item) => item.key === key);
       if (existing) {
         return prev.map((item) =>
-          item.key === key ? { ...item, quantity: item.quantity + safeQty } : item
+          item.key === key
+  ? { ...item, unitPrice, quantity: item.quantity + safeQty }
+  : item
         );
       }
       return [

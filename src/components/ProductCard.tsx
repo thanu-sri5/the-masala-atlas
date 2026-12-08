@@ -19,6 +19,12 @@ export function ProductCard({ product, onExploreIngredients }: ProductCardProps)
   const [justAdded, setJustAdded] = useState(false);
 
   const saved = isWishlisted(product.id);
+  const discount = product.discountPercentage ?? 0;
+
+const discountedPrice =
+  product.price * (1 - discount / 100);
+
+const hasDiscount = discount > 0 && discount <= 100;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!enablePointerEffects || !cardRef.current) return;
@@ -112,11 +118,28 @@ export function ProductCard({ product, onExploreIngredients }: ProductCardProps)
 
         <div className="mt-4 pt-3.5 border-t border-[#193B2B]/10 flex items-baseline justify-between gap-3">
           <div>
-            <span className="text-lg font-bold text-[#193B2B] tabular-nums">
-              ₹{product.price}
-            </span>
-            <span className="ml-1.5 text-xs text-[#5E7059]">Demo · 100g</span>
-          </div>
+  {hasDiscount ? (
+    <>
+      <span className="text-lg font-bold text-[#193B2B] tabular-nums">
+        ₹{discountedPrice.toFixed(2)}
+      </span>
+
+      <span className="ml-1.5 text-xs text-gray-500 line-through">
+        ₹{product.price}
+      </span>
+
+      <span className="block text-xs font-semibold text-green-700">
+        {discount}% OFF
+      </span>
+    </>
+  ) : (
+    <span className="text-lg font-bold text-[#193B2B] tabular-nums">
+      ₹{product.price}
+    </span>
+  )}
+
+  <span className="ml-1.5 text-xs text-[#5E7059]">Demo · 100g</span>
+</div>
           <span className="text-xs font-medium text-[#9D352A] whitespace-nowrap">
             {product.heatLevel} Heat
           </span>

@@ -19,6 +19,7 @@ interface HeroSlide {
   pouchName: string;
   pouchSubtitle: string;
   pouchPrice: number;
+  pouchDiscount?: number;
   pouchSlug: string;
 }
 
@@ -37,8 +38,9 @@ const HERO_SLIDES: HeroSlide[] = [
     pouchImage: '/src/assets/images/chicken_biryani_pouch_1796630378061.jpg',
     pouchName: 'Chicken Biryani Masala',
     pouchSubtitle: '100g & 200g Resealable Pouch',
-    pouchPrice: 165,
-    pouchSlug: 'chicken-biryani-masala',
+   pouchPrice: 165,
+pouchDiscount: 10,
+pouchSlug: 'chicken-biryani-masala',
   },
   {
     id: 'slide-2',
@@ -150,7 +152,12 @@ export function HeroCarousel() {
   }, [isPaused, prefersReducedMotion]);
 
   const activeSlide = HERO_SLIDES[currentIndex];
+const discount = activeSlide.pouchDiscount ?? 0;
+const hasDiscount = discount > 0 && discount <= 100;
 
+const discountedPrice = Number(
+  (activeSlide.pouchPrice * (1 - discount / 100)).toFixed(2)
+);
   return (
     <section
       aria-roledescription="carousel"
@@ -270,9 +277,23 @@ export function HeroCarousel() {
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-lg font-bold text-[#193B2B] tabular-nums">
-                          ₹{activeSlide.pouchPrice}
-                        </p>
+                       {hasDiscount ? (
+  <>
+    <p className="text-lg font-bold text-[#193B2B] tabular-nums">
+      ₹{discountedPrice.toFixed(2)}
+    </p>
+    <p className="text-xs text-gray-500 line-through">
+      ₹{activeSlide.pouchPrice}
+    </p>
+    <p className="text-xs font-semibold text-green-700">
+      {discount}% OFF
+    </p>
+  </>
+) : (
+  <p className="text-lg font-bold text-[#193B2B] tabular-nums">
+    ₹{activeSlide.pouchPrice}
+  </p>
+)}
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#C49A45] group-hover:text-[#193B2B]">
                           View <ArrowRight className="w-3 h-3" />
                         </span>

@@ -43,7 +43,8 @@ export const PRODUCTS: Product[] = [
     description:
       'Our flagship demonstration Chicken Biryani Masala celebrates slow-steamed royal biryani kitchens. Whole aromatic spices lend sweet floral perfume and warm depth to layered basmati rice and tender chicken cuts. All weights, prices, and ingredient listings are demonstration sample content.',
     price: 165,
-    defaultPackSize: '100g',
+discountPercentage: 10,
+defaultPackSize: '100g',
     packOptions: [
       { size: '100g', price: 165 },
       { size: '200g', price: 310 },
