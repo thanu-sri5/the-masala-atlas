@@ -38,6 +38,7 @@ export interface Product {
   shortDescription: string;
   description: string;
   price: number; // Demonstration price for default 100g pack (INR)
+  discountPercentage?: number;
   defaultPackSize: '100g' | '200g';
   packOptions: PackOption[];
   image: string;

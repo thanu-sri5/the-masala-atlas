@@ -9,13 +9,40 @@ import { SmartImage } from '../components/SmartImage';
 export function Cart() {
   const { items, totalQuantity, subtotal, updateQuantity, removeFromCart, clearCart } = useCart();
   const [demoConfirmed, setDemoConfirmed] = useState(false);
+    const [couponInput, setCouponInput] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState('');
+  const [couponError, setCouponError] = useState('');
 
   useEffect(() => {
     document.title = 'Shopping Bag — THE MASALA ATLAS';
   }, []);
 
-  const demoShipping = subtotal >= 500 || subtotal === 0 ? 0 : 49;
-  const demoTotal = subtotal + demoShipping;
+const demoShipping = subtotal >= 500 || subtotal === 0 ? 0 : 49;
+
+const discountAmount =
+  appliedCoupon === 'MASALA10'
+    ? Number((subtotal * 0.10).toFixed(2))
+    : 0;
+
+const discountedSubtotal = subtotal - discountAmount;
+const demoTotal = discountedSubtotal + demoShipping;
+  const handleApplyCoupon = () => {
+  const code = couponInput.trim().toUpperCase();
+
+  if (code === 'MASALA10') {
+    setAppliedCoupon(code);
+    setCouponError('');
+  } else {
+    setAppliedCoupon('');
+    setCouponError('Invalid coupon code. Please try MASALA10.');
+  }
+};
+
+const handleRemoveCoupon = () => {
+  setAppliedCoupon('');
+  setCouponInput('');
+  setCouponError('');
+};
 
   const handleDemoOrderPreview = () => {
     setDemoConfirmed(true);
@@ -180,12 +207,67 @@ export function Cart() {
               <h2 className="font-serif-display text-2xl font-semibold text-[#193B2B]">
                 Bag Summary
               </h2>
+              <div className="mt-5">
+  <label className="block text-sm font-medium text-[#193B2B] mb-2">
+    Have a Coupon Code?
+  </label>
+
+  <div className="flex gap-2">
+    <input
+      type="text"
+      value={couponInput}
+      onChange={(e) => {
+        setCouponInput(e.target.value);
+        setCouponError('');
+      }}
+      placeholder="Enter MASALA10"
+      className="min-w-0 flex-1 border border-[#193B2B]/20 rounded-lg px-3 py-2 text-sm outline-none focus:border-[#193B2B]"
+    />
+
+    <button
+      type="button"
+      onClick={handleApplyCoupon}
+      className="px-4 py-2 rounded-lg bg-[#193B2B] text-white text-sm font-medium hover:bg-[#132C20]"
+    >
+      Apply
+    </button>
+  </div>
+
+  {couponError && (
+    <p className="mt-2 text-xs text-red-600">{couponError}</p>
+  )}
+
+  {appliedCoupon && (
+    <div className="mt-2 flex items-center justify-between text-sm">
+      <span className="text-green-700 font-medium">
+        MASALA10 applied successfully!
+      </span>
+      <button
+        type="button"
+        onClick={handleRemoveCoupon}
+        className="text-[#9D352A] underline"
+      >
+        Remove
+      </button>
+    </div>
+  )}
+</div>
 
               <dl className="mt-6 space-y-3 text-sm">
                 <div className="flex items-center justify-between">
                   <dt className="text-[#25251F]/75">Total Quantity</dt>
                   <dd className="font-medium text-[#193B2B] tabular-nums">{totalQuantity}</dd>
                 </div>
+                {appliedCoupon && (
+  <div className="flex items-center justify-between">
+    <dt className="text-green-700">
+      Coupon Discount (10%)
+    </dt>
+    <dd className="font-semibold text-green-700 tabular-nums">
+      -₹{discountAmount}
+    </dd>
+  </div>
+)}
                 <div className="flex items-center justify-between">
                   <dt className="text-[#25251F]/75">Subtotal (Demo)</dt>
                   <dd className="font-medium text-[#193B2B] tabular-nums">₹{subtotal}</dd>

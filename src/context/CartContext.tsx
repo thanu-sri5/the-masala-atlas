@@ -105,7 +105,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const resolvedSize = packSize || product.defaultPackSize;
     const packOption = product.packOptions.find((p) => p.size === resolvedSize);
     const unitPrice = packOption ? packOption.price : product.price;
-    const safeQty = Math.max(1, Math.floor(quantity));
+   const safeQty = Number.isFinite(quantity)
+  ? Math.max(1, Math.floor(quantity))
+  : 1;
     const key = `${product.id}__${resolvedSize}`;
 
     setItems((prev) => {
@@ -147,17 +149,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (itemKey: string, nextQuantity: number) => {
-    if (nextQuantity <= 0) {
-      removeFromCart(itemKey);
-      return;
-    }
-    setItems((prev) =>
-      prev.map((item) =>
-        item.key === itemKey ? { ...item, quantity: Math.floor(nextQuantity) } : item
-      )
-    );
-  };
+  if (!Number.isFinite(nextQuantity)) {
+    return;
+  }
 
+  const safeQuantity = Math.floor(nextQuantity);
+
+  if (safeQuantity <= 0) {
+    removeFromCart(itemKey);
+    return;
+  }
+
+  setItems((prev) =>
+    prev.map((item) =>
+      item.key === itemKey
+        ? { ...item, quantity: safeQuantity }
+        : item
+    )
+  );
+};
   const clearCart = () => {
     setItems([]);
   };
